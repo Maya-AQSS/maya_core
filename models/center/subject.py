@@ -1,4 +1,5 @@
 from odoo import api, models, fields
+from odoo.exceptions import ValidationError
 
 class Subject(models.Model):
   """
@@ -17,7 +18,7 @@ class Subject(models.Model):
   
   # tutorias
   group_tutoring_hours = fields.Integer(default = 2, string = "Horas de tutorías colectivas", help="Número de horas de tutoría colectiva semanal para esta asignatura.")
-  individual_tutoring_hours = fields.Integer(default = 2, string = "Horas de tutorías colectivas", help="Número de horas de tutoría colectiva semanal para esta asignatura.")
+  individual_tutoring_hours = fields.Integer(default = 2, string = "Horas de tutorías individuales", help="Número de horas de tutoría individual semanal para esta asignatura.")
 
   total_hours = fields.Integer(default = 100, string="Horas totales", help="Número total de horas para esta asignatura.")
   week_hours = fields.Integer(default = 2, string="Horas semanales", help="Número de horas semanales para esta asignatura (según currículo).")
@@ -26,3 +27,28 @@ class Subject(models.Model):
   studies_ids = fields.Many2many('maya_core.study', string='Estudios', help='Estudios en los que se imparte')
 
   employees_ids = fields.One2many('maya_core.subject_employee_rel', 'subject_id', string = 'Profesorado')
+
+  # dependencias entre asignaturas (p.ej. Matemáticas II depende de Matemáticas I)
+  prerequisite_ids = fields.Many2many(
+    'maya_core.subject',
+    relation = 'maya_core_subject_dependency_rel',
+    column1 = 'subject_id',
+    column2 = 'prerequisite_id',
+    string = 'Depende de',
+    help = 'Asignaturas de las que depende esta asignatura (p.ej. Matemáticas II depende de Matemáticas I).')
+
+  dependent_ids = fields.Many2many(
+    'maya_core.subject',
+    relation = 'maya_core_subject_dependency_rel',
+    column1 = 'prerequisite_id',
+    column2 = 'subject_id',
+    string = 'Asignaturas dependientes',
+    help = 'Asignaturas que dependen de esta asignatura.')
+
+  @api.constrains('prerequisite_ids')
+  def _check_prerequisite_ids(self):
+    for record in self:
+      if record in record.prerequisite_ids:
+        raise ValidationError(f'La asignatura {record.name} no puede depender de sí misma.')
+    if self._has_cycle('prerequisite_ids'):
+      raise ValidationError('Las dependencias entre asignaturas no pueden ser circulares.')
