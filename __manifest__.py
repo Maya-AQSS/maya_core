@@ -42,7 +42,7 @@
     # external dependencies that have to be installed. Can be python or bin dependencies
     # Only checks whether the dependency is installed. Not install the dependency!!
     'external_dependencies': {
-       'python': ['toolz', 'pika'],
+       'python': ['pika'],
     },
 
     # always loaded
@@ -65,6 +65,8 @@
         'data/center/maya_core.study.csv',
         'data/center/maya_core.school_group.csv',
         'data/center/subjects/cf/tic.xml',
+        'data/center/subjects/cf/aif.xml',
+        'data/center/subjects/cf/cim.xml',
         'data/center/subjects/cf/optional.xml',
         'data/center/subjects/cf/common.xml',
         

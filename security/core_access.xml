@@ -81,28 +81,6 @@
       <field name="perm_unlink">1</field>
     </record>
 
-    <!-- CLASSROOM -->
-    <record id="maya_core.classroom_user_access" model="ir.model.access">
-      <field name="name">Acceso usuario general a las aulas</field>
-      <field name="model_id" ref="model_maya_core_classroom"/>
-      <field name="group_id" ref="base.group_user"></field>  <!-- TOCHANGE! permiso temporal -->
-      <field name="perm_read">1</field>
-      <field name="perm_create">1</field>
-      <field name="perm_write">1</field>
-      <field name="perm_unlink">1</field>
-    </record>
-
-    <!-- TASK_MOODLE -->
-    <record id="maya_core.task_moodle_user_access" model="ir.model.access">
-      <field name="name">Acceso usuario general a las tareas de Moodle</field>
-      <field name="model_id" ref="model_maya_core_task_moodle"/>
-      <field name="group_id" ref="base.group_user"></field>  <!-- TOCHANGE! permiso temporal -->
-      <field name="perm_read">1</field>
-      <field name="perm_create">1</field>
-      <field name="perm_write">1</field>
-      <field name="perm_unlink">1</field>
-    </record>
-
     <!-- SUBJECT EMPLOYEE -->
     <record id="maya_core.subject_employee_rel_user_access" model="ir.model.access">
       <field name="name">Acceso usuario general a las relaciones entre asignaturas y profesores</field>
@@ -114,10 +92,10 @@
       <field name="perm_unlink">1</field>
     </record>
 
-    <!-- SUBJECT CLASSROOM -->
-    <record id="maya_core.subject_classroom_rel_user_access" model="ir.model.access">
-      <field name="name">Acceso usuario general a las relaciones entre asignaturas y aulas</field>
-      <field name="model_id" ref="model_maya_core_subject_classroom_rel"/>
+    <!-- SUBJECT STUDENT -->
+    <record id="maya_core.subject_student_rel_user_access" model="ir.model.access">
+      <field name="name">Acceso usuario general a las relaciones entre asignaturas y alumnos</field>
+      <field name="model_id" ref="model_maya_core_subject_student_rel"/>
       <field name="group_id" ref="base.group_user"></field>  <!-- TOCHANGE! permiso temporal -->
       <field name="perm_read">1</field>
       <field name="perm_create">1</field>
@@ -196,6 +174,27 @@
       <field name="name">Acceso administradores a las ir.cron</field>
       <field name="model_id" ref="model_maya_core_ir_cron"/>
       <field name="group_id" ref="base.group_system"></field>  
+      <field name="perm_read">1</field>
+      <field name="perm_create">1</field>
+      <field name="perm_write">1</field>
+      <field name="perm_unlink">1</field>
+    </record>
+
+     <!-- ROL -->
+    <record id="maya_core.rol_general_user_access" model="ir.model.access">
+      <field name="name">Acceso usuario general a los Cargos (rol)</field>
+      <field name="model_id" ref="model_maya_core_rol"/>
+      <field name="group_id" ref="base.group_user"></field>
+      <field name="perm_read">1</field>
+      <field name="perm_create">0</field>
+      <field name="perm_write">0</field>
+      <field name="perm_unlink">0</field>
+    </record>
+
+    <record id="maya_core.rol_admin_user_access" model="ir.model.access">
+      <field name="name">Acceso Administrador a los Cargos (rol)</field>
+      <field name="model_id" ref="model_maya_core_rol"/>
+      <field name="group_id" ref="maya_core.group_ROOT"/>
       <field name="perm_read">1</field>
       <field name="perm_create">1</field>
       <field name="perm_write">1</field>
