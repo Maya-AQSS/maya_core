@@ -160,6 +160,7 @@
                 <list>
                   <field name="subject_name"/>
                   <field name="subject_code"/>
+                  <field name="elected_subject_id"/>
                 </list>
               </field>
             </page>
@@ -634,6 +635,7 @@
           <field name="code"/>
           <field name="year"/>
           <field name="optional"/>
+          <field name="elective_offer"/>
           <field name="studies_ids" widget="many2many_tags"/>
         </list>
       </field>
@@ -657,7 +659,8 @@
               </group>
               <group>
                 <field name="year"/>
-                <field name="optional"/>
+                <field name="optional" readonly="elective_offer"/>
+                <field name="elective_offer" readonly="optional"/>
               </group>
             </group>
             <group col="2" string="Horas">
@@ -696,6 +699,28 @@
                     <field name="abbr"/>
                     <field name="code"/>
                     <field name="year"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Opciones" name="elective_options" invisible="not optional">
+                <field name="elective_options_ids" domain="[('elective_offer', '=', True), ('year', 'in', [year, 'both'])]">
+                  <list>
+                    <field name="name"/>
+                    <field name="abbr"/>
+                    <field name="code"/>
+                    <field name="year"/>
+                    <field name="studies_ids" widget="many2many_tags"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Optativas en las que se ofrece" name="optional_subjects" invisible="not elective_offer">
+                <field name="optional_subjects_ids" readonly="1">
+                  <list>
+                    <field name="name"/>
+                    <field name="abbr"/>
+                    <field name="code"/>
+                    <field name="year"/>
+                    <field name="studies_ids" widget="many2many_tags"/>
                   </list>
                 </field>
               </page>
