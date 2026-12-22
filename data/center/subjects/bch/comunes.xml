@@ -1,0 +1,25 @@
+<odoo>
+  <data>
+    <!-- Asignaturas comunes a todas las modalidades de bachillerato -->
+    <record model="maya_core.subject" id="maya_core.subject_BCH_LCL1">
+      <field name="abbr">LCL1</field>
+      <field name="code">LCL1BA</field>
+      <field name="name">Lengua Castellana y Literatura I</field>
+      <field name="year">1</field>
+      <field name="optional">False</field>
+      <field name="week_hours">3</field>
+      <field name="studies_ids" eval="[(6, 0, [ref('maya_core.BCH_artes_plasticas'), ref('maya_core.BCH_artes_musicales'), ref('maya_core.BCH_ciencias'), ref('maya_core.BCH_general'), ref('maya_core.BCH_humanidades')])]"/>
+    </record>
+
+    <record model="maya_core.subject" id="maya_core.subject_BCH_LCL2">
+      <field name="abbr">LCL2</field>
+      <field name="code">LCL2BA</field>
+      <field name="name">Lengua Castellana y Literatura II</field>
+      <field name="year">2</field>
+      <field name="optional">False</field>
+      <field name="week_hours">3</field>
+      <field name="studies_ids" eval="[(6, 0, [ref('maya_core.BCH_artes_plasticas'), ref('maya_core.BCH_artes_musicales'), ref('maya_core.BCH_ciencias'), ref('maya_core.BCH_general'), ref('maya_core.BCH_humanidades')])]"/>
+      <field name="prerequisite_ids" eval="[(6, 0, [ref('maya_core.subject_BCH_LCL1')])]"/>
+    </record>
+  </data>
+</odoo>

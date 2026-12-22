@@ -69,6 +69,7 @@
         'data/center/subjects/cf/cim.xml',
         'data/center/subjects/cf/optional.xml',
         'data/center/subjects/cf/common.xml',
+        'data/center/subjects/bch/comunes.xml',
         
     ],
     # only loaded in demonstration mode

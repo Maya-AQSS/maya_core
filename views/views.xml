@@ -160,6 +160,7 @@
                 <list>
                   <field name="subject_name"/>
                   <field name="subject_code"/>
+                  <field name="elected_subject_id"/>
                 </list>
               </field>
             </page>
@@ -623,6 +624,121 @@
         </form>
       </field>
     </record>  
+
+    <record model="ir.ui.view" id="maya_core.subject_list">
+      <field name="name">Lista de asignaturas</field>
+      <field name="model">maya_core.subject</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="abbr"/>
+          <field name="code"/>
+          <field name="year"/>
+          <field name="optional"/>
+          <field name="elective_offer"/>
+          <field name="studies_ids" widget="many2many_tags"/>
+        </list>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="maya_core.subject_form">
+      <field name="name">Gestión de asignaturas</field>
+      <field name="model">maya_core.subject</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <div class="oe_title">
+              <h1>
+                <field name="name" placeholder="Nombre de la asignatura..."/>
+              </h1>
+            </div>
+            <group col="3" string="Información">
+              <group>
+                <field name="abbr"/>
+                <field name="code"/>
+              </group>
+              <group>
+                <field name="year"/>
+                <field name="optional" readonly="elective_offer"/>
+                <field name="elective_offer" readonly="optional"/>
+              </group>
+            </group>
+            <group col="2" string="Horas">
+              <group>
+                <field name="total_hours"/>
+                <field name="week_hours"/>
+                <field name="week_hours_teacher"/>
+              </group>
+              <group>
+                <field name="group_tutoring_hours"/>
+                <field name="individual_tutoring_hours"/>
+              </group>
+            </group>
+            <notebook>
+              <page string="Estudios" name="studies">
+                <field name="studies_ids">
+                  <list>
+                    <field name="name"/>
+                    <field name="abbr"/>
+                    <field name="code"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Profesorado" name="employees">
+                <field name="employees_ids">
+                  <list editable="bottom">
+                    <field name="employee_id"/>
+                    <field name="study_id"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Depende de" name="prerequisites">
+                <field name="prerequisite_ids">
+                  <list>
+                    <field name="name"/>
+                    <field name="abbr"/>
+                    <field name="code"/>
+                    <field name="year"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Opciones" name="elective_options" invisible="not optional">
+                <field name="elective_options_ids" domain="[('elective_offer', '=', True), ('year', 'in', [year, 'both'])]">
+                  <list>
+                    <field name="name"/>
+                    <field name="abbr"/>
+                    <field name="code"/>
+                    <field name="year"/>
+                    <field name="studies_ids" widget="many2many_tags"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Optativas en las que se ofrece" name="optional_subjects" invisible="not elective_offer">
+                <field name="optional_subjects_ids" readonly="1">
+                  <list>
+                    <field name="name"/>
+                    <field name="abbr"/>
+                    <field name="code"/>
+                    <field name="year"/>
+                    <field name="studies_ids" widget="many2many_tags"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Dependientes" name="dependents">
+                <field name="dependent_ids">
+                  <list>
+                    <field name="name"/>
+                    <field name="abbr"/>
+                    <field name="code"/>
+                    <field name="year"/>
+                  </list>
+                </field>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
 
     <!-- actions opening views on models -->
     <record model="ir.actions.act_window" id="maya_core.action_employee">

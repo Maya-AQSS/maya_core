@@ -207,12 +207,24 @@
     <!-- ************************************************************************* -->
 
     <!-- Regla para que un usuario de la Ciclos no vea los estudios de la FPA o Bachiller y viceversa -->
+    <!-- child_of: con la empresa principal (CEEDCV) seleccionada se ven también los estudios de sus hijas (FP, BACH, FPA) -->
     <record id="maya_core_course_study" model="ir.rule">
       <field name="name">Cursos multi-empresa</field>
       <field name="model_id" ref="model_maya_core_study"/>
       <field name="global" eval="True"/>
       <field name="domain_force">
-          ['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]
+          ['|', ('company_id', '=', False), ('company_id', 'child_of', company_ids)]
+      </field>
+    </record>
+
+    <!-- La asignatura no tiene empresa propia: se ve si alguno de sus estudios es de una empresa seleccionada
+         (o de una hija suya). Las asignaturas sin estudios se ven siempre -->
+    <record id="maya_core_subject_company_rule" model="ir.rule">
+      <field name="name">Asignaturas multi-empresa</field>
+      <field name="model_id" ref="model_maya_core_subject"/>
+      <field name="global" eval="True"/>
+      <field name="domain_force">
+          ['|', ('studies_ids', '=', False), ('studies_ids.company_id', 'child_of', company_ids)]
       </field>
     </record>
 
