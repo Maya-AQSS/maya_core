@@ -1,6 +1,6 @@
 {
     'name': "Maya | Core",
-    'version': '19.0.1.1',
+    'version': '19.0.1.2.0',
 
     'summary': "Módulo (Core) para la gestión interna del CEED",
 
