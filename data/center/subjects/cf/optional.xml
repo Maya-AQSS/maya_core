@@ -3,10 +3,11 @@
     <!-- Módulos optativos TIC -->
     <record model="maya_core.subject" id="maya_core.subject_OPT_INGO">
       <field name="abbr">INGO</field>
-      <field name="code">OPING01</field>
+      <field name="code">OP19001</field>
       <field name="name">Inglés oral para entornos profesionales</field>
       <field name="year">2</field>
-      <field name="optional">True</field>
+      <field name="optional">False</field>
+      <field name="elective_offer">True</field>
       <field name="group_tutoring_hours">1</field>
       <field name="individual_tutoring_hours">1</field>
       <field name="week_hours_teacher">2</field>
@@ -20,7 +21,8 @@
       <field name="code">OP19002</field>
       <field name="name">Introducción a la programación</field>
       <field name="year">2</field>
-      <field name="optional">True</field>
+      <field name="optional">False</field>
+      <field name="elective_offer">True</field>
       <field name="group_tutoring_hours">1</field>
       <field name="individual_tutoring_hours">1</field>
       <field name="week_hours_teacher">2</field>
@@ -31,10 +33,11 @@
 
     <record model="maya_core.subject" id="maya_core.subject_OPT_INP">
       <field name="abbr">INP</field>
-      <field name="code">OP19002</field>
+      <field name="code">OP19003</field>
       <field name="name">Introducción a la nube pública</field>
       <field name="year">2</field>
-      <field name="optional">True</field>
+      <field name="optional">False</field>
+      <field name="elective_offer">True</field>
       <field name="group_tutoring_hours">1</field>
       <field name="individual_tutoring_hours">1</field>
       <field name="week_hours_teacher">2</field>
@@ -46,10 +49,11 @@
     <!-- Módulos optativos AYG -->
     <record model="maya_core.subject" id="maya_core.subject_OPT_INGOAYG">
       <field name="abbr">INGO</field>
-      <field name="code">OPING01</field>
+      <field name="code">OP00101</field>
       <field name="name">Inglés oral para entornos profesionales</field>
       <field name="year">2</field>
-      <field name="optional">True</field>
+      <field name="optional">False</field>
+      <field name="elective_offer">True</field>
       <field name="group_tutoring_hours">1</field>
       <field name="individual_tutoring_hours">1</field>
       <field name="week_hours_teacher">2</field>
@@ -60,10 +64,11 @@
 
     <record model="maya_core.subject" id="maya_core.subject_OPT_DRRSSGCE">
       <field name="abbr">DRRSSGCE</field>
-      <field name="code">OP00101</field>
+      <field name="code">OP00102</field>
       <field name="name">Dinamización de redes sociales y gestión del comercio electrónico</field>
       <field name="year">2</field>
-      <field name="optional">True</field>
+      <field name="optional">False</field>
+      <field name="elective_offer">True</field>
       <field name="group_tutoring_hours">1</field>
       <field name="individual_tutoring_hours">1</field>
       <field name="week_hours_teacher">2</field>
@@ -74,10 +79,11 @@
 
     <record model="maya_core.subject" id="maya_core.subject_OPT_GPD">
       <field name="abbr">GPD</field>
-      <field name="code">OP00102</field>
+      <field name="code">OP00103</field>
       <field name="name">Gestión de procesos digitales</field>
       <field name="year">2</field>
-      <field name="optional">True</field>
+      <field name="optional">False</field>
+      <field name="elective_offer">True</field>
       <field name="group_tutoring_hours">1</field>
       <field name="individual_tutoring_hours">1</field>
       <field name="week_hours_teacher">2</field>
@@ -89,10 +95,11 @@
     <!-- Módulos optativos CYM -->
     <record model="maya_core.subject" id="maya_core.subject_OPT_INGOCYM">
       <field name="abbr">INGO</field>
-      <field name="code">OPING01</field>
+      <field name="code">OP02001</field>
       <field name="name">Inglés oral para entornos profesionales</field>
       <field name="year">2</field>
-      <field name="optional">True</field>
+      <field name="optional">False</field>
+      <field name="elective_offer">True</field>
       <field name="group_tutoring_hours">1</field>
       <field name="individual_tutoring_hours">1</field>
       <field name="week_hours_teacher">2</field>
@@ -103,10 +110,11 @@
 
     <record model="maya_core.subject" id="maya_core.subject_OPT_OGECE">
       <field name="abbr">OGECE</field>
-      <field name="code">OP02001</field>
+      <field name="code">OP02002</field>
       <field name="name">Ofimática en la gestión económica y comercial de una empresa</field>
       <field name="year">2</field>
-      <field name="optional">True</field>
+      <field name="optional">False</field>
+      <field name="elective_offer">True</field>
       <field name="group_tutoring_hours">1</field>
       <field name="individual_tutoring_hours">1</field>
       <field name="week_hours_teacher">2</field>
@@ -117,10 +125,11 @@
 
     <record model="maya_core.subject" id="maya_core.subject_OPT_LOGPOR">
       <field name="abbr">LOGPOR</field>
-      <field name="code">OP02004</field>
+      <field name="code">OP02003</field>
       <field name="name">Inmersión logística portuaria</field>
       <field name="year">2</field>
-      <field name="optional">True</field>
+      <field name="optional">False</field>
+      <field name="elective_offer">True</field>
       <field name="group_tutoring_hours">1</field>
       <field name="individual_tutoring_hours">1</field>
       <field name="week_hours_teacher">2</field>
@@ -131,10 +140,11 @@
 
     <record model="maya_core.subject" id="maya_core.subject_OPT_DDWW">
       <field name="abbr">DDWW</field>
-      <field name="code">OP02002</field>
+      <field name="code">OP02004</field>
       <field name="name">Diseño y desarrollo web con wordpress</field>
       <field name="year">2</field>
-      <field name="optional">True</field>
+      <field name="optional">False</field>
+      <field name="elective_offer">True</field>
       <field name="group_tutoring_hours">1</field>
       <field name="individual_tutoring_hours">1</field>
       <field name="week_hours_teacher">2</field>
@@ -146,10 +156,11 @@
     <!-- Módulos optativos HYT -->
     <record model="maya_core.subject" id="maya_core.subject_OPT_INGOHYT">
       <field name="abbr">INGO</field>
-      <field name="code">OPING01</field>
+      <field name="code">OP03901</field>
       <field name="name">Inglés oral para entornos profesionales</field>
       <field name="year">2</field>
-      <field name="optional">True</field>
+      <field name="optional">False</field>
+      <field name="elective_offer">True</field>
       <field name="group_tutoring_hours">1</field>
       <field name="individual_tutoring_hours">1</field>
       <field name="week_hours_teacher">2</field>
@@ -163,7 +174,8 @@
       <field name="code">OP03902</field>
       <field name="name">Creación y gestión de contenidos turísticos y gastronómicos</field>
       <field name="year">2</field>
-      <field name="optional">True</field>
+      <field name="optional">False</field>
+      <field name="elective_offer">True</field>
       <field name="group_tutoring_hours">1</field>
       <field name="individual_tutoring_hours">1</field>
       <field name="week_hours_teacher">2</field>
@@ -174,10 +186,11 @@
 
     <record model="maya_core.subject" id="maya_core.subject_OPT_DOPSBV">
       <field name="abbr">DOPSBV</field>
-      <field name="code">OP03901</field>
+      <field name="code">OP03903</field>
       <field name="name">Dinamización de la oferta de productos selectos, bebidas y vinos en la CV</field>
       <field name="year">2</field>
-      <field name="optional">True</field>
+      <field name="optional">False</field>
+      <field name="elective_offer">True</field>
       <field name="group_tutoring_hours">1</field>
       <field name="individual_tutoring_hours">1</field>
       <field name="week_hours_teacher">2</field>
@@ -187,13 +200,14 @@
     </record>
 
      <!-- Módulos optativos segunda lengua extranjera -->
-    <record model="maya_core.subject" id="maya_core.subject_MIX_SLE">
+    <record model="maya_core.subject" id="maya_core.subject_MIX_SLE_FR">
       <field name="abbr">LE2FR</field>
-      <field name="code">0180:FR</field>
-      <field name="name">Segunda lengua extranjera. Aleman</field>
+      <field name="code">LE2FR</field>
+      <field name="name">Segunda lengua extranjera. Francés</field>
       <field name="year">2</field>
       <field name="studies_ids" eval="[(6, 0, [ref('maya_core.CF_ADI'),ref('maya_core.CF_GIAT'), ref('maya_core.CF_GAT'),ref('maya_core.CF_AVGE')])]"/>
-      <field name="optional">True</field>
+      <field name="optional">False</field>
+      <field name="elective_offer">True</field>
       <field name="group_tutoring_hours">2</field>
       <field name="individual_tutoring_hours">1</field>
       <field name="week_hours_teacher">3</field>
@@ -201,18 +215,102 @@
       <field name="week_hours">4</field>
     </record>
 
+    <!-- conserva el id subject_MIX_SLE: es el registro que existe en la BD (0180:AL) -->
     <record model="maya_core.subject" id="maya_core.subject_MIX_SLE">
       <field name="abbr">LE2AL</field>
-      <field name="code">0180:AL</field>
-      <field name="name">Segunda lengua extranjera. Frances</field>
+      <field name="code">LE2AL</field>
+      <field name="name">Segunda lengua extranjera. Alemán</field>
       <field name="year">2</field>
       <field name="studies_ids" eval="[(6, 0, [ref('maya_core.CF_ADI'),ref('maya_core.CF_GIAT'), ref('maya_core.CF_GAT'),ref('maya_core.CF_AVGE')])]"/>
       <field name="optional">False</field>
+      <field name="elective_offer">True</field>
       <field name="group_tutoring_hours">2</field>
       <field name="individual_tutoring_hours">1</field>
       <field name="week_hours_teacher">3</field>
       <field name="total_hours">133</field>
       <field name="week_hours">4</field>
+    </record>
+
+    <!-- ########## Optativas (contenedores): la asignatura real se elige entre sus opciones ########## -->
+
+    <!-- Módulo optativo TIC -->
+    <record model="maya_core.subject" id="maya_core.subject_CVOPS_TIC">
+      <field name="abbr">MOPTIC</field>
+      <field name="code">CVOPS190</field>
+      <field name="name">Módulo optativo</field>
+      <field name="year">2</field>
+      <field name="optional">True</field>
+      <field name="group_tutoring_hours">1</field>
+      <field name="individual_tutoring_hours">1</field>
+      <field name="week_hours_teacher">2</field>
+      <field name="total_hours">100</field>
+      <field name="week_hours">3</field>
+      <field name="studies_ids" eval="[(6, 0, [ref('maya_core.CF_DAW'), ref('maya_core.CF_DAM'), ref('maya_core.CF_ASIR')])]"/>
+      <field name="elective_options_ids" eval="[(6, 0, [ref('maya_core.subject_OPT_INGO'), ref('maya_core.subject_OPT_IOPTIC'), ref('maya_core.subject_OPT_INP')])]"/>
+    </record>
+
+    <!-- Módulo optativo AYG -->
+    <record model="maya_core.subject" id="maya_core.subject_CVOPS_AYG">
+      <field name="abbr">MOPAYG</field>
+      <field name="code">CVOPS001</field>
+      <field name="name">Módulo optativo</field>
+      <field name="year">2</field>
+      <field name="optional">True</field>
+      <field name="group_tutoring_hours">1</field>
+      <field name="individual_tutoring_hours">1</field>
+      <field name="week_hours_teacher">2</field>
+      <field name="total_hours">100</field>
+      <field name="week_hours">3</field>
+      <field name="studies_ids" eval="[(6, 0, [ref('maya_core.CF_AFI'), ref('maya_core.CF_ADI')])]"/>
+      <field name="elective_options_ids" eval="[(6, 0, [ref('maya_core.subject_OPT_INGOAYG'), ref('maya_core.subject_OPT_DRRSSGCE'), ref('maya_core.subject_OPT_GPD')])]"/>
+    </record>
+
+    <!-- Módulo optativo CYM -->
+    <record model="maya_core.subject" id="maya_core.subject_CVOPS_CYM">
+      <field name="abbr">MOPCYM</field>
+      <field name="code">CVOPS020</field>
+      <field name="name">Módulo optativo</field>
+      <field name="year">2</field>
+      <field name="optional">True</field>
+      <field name="group_tutoring_hours">1</field>
+      <field name="individual_tutoring_hours">1</field>
+      <field name="week_hours_teacher">2</field>
+      <field name="total_hours">100</field>
+      <field name="week_hours">3</field>
+      <field name="studies_ids" eval="[(6, 0, [ref('maya_core.CF_CI'), ref('maya_core.CF_TIL'), ref('maya_core.CF_MIP'), ref('maya_core.CF_GVEC')])]"/>
+      <field name="elective_options_ids" eval="[(6, 0, [ref('maya_core.subject_OPT_INGOCYM'), ref('maya_core.subject_OPT_OGECE'), ref('maya_core.subject_OPT_LOGPOR'), ref('maya_core.subject_OPT_DDWW')])]"/>
+    </record>
+
+    <!-- Módulo optativo HYT -->
+    <record model="maya_core.subject" id="maya_core.subject_CVOPS_HYT">
+      <field name="abbr">MOPHYT</field>
+      <field name="code">CVOPS039</field>
+      <field name="name">Módulo optativo</field>
+      <field name="year">2</field>
+      <field name="optional">True</field>
+      <field name="group_tutoring_hours">1</field>
+      <field name="individual_tutoring_hours">1</field>
+      <field name="week_hours_teacher">2</field>
+      <field name="total_hours">100</field>
+      <field name="week_hours">3</field>
+      <field name="studies_ids" eval="[(6, 0, [ref('maya_core.CF_GAT'), ref('maya_core.CF_GIAT'), ref('maya_core.CF_AVGE')])]"/>
+      <field name="elective_options_ids" eval="[(6, 0, [ref('maya_core.subject_OPT_INGOHYT'), ref('maya_core.subject_OPT_CFCTG'), ref('maya_core.subject_OPT_DOPSBV')])]"/>
+    </record>
+
+    <!-- Segunda lengua extranjera -->
+    <record model="maya_core.subject" id="maya_core.subject_SLE">
+      <field name="abbr">LE2</field>
+      <field name="code">0180</field>
+      <field name="name">Segunda lengua extranjera</field>
+      <field name="year">2</field>
+      <field name="optional">True</field>
+      <field name="group_tutoring_hours">2</field>
+      <field name="individual_tutoring_hours">1</field>
+      <field name="week_hours_teacher">3</field>
+      <field name="total_hours">133</field>
+      <field name="week_hours">4</field>
+      <field name="studies_ids" eval="[(6, 0, [ref('maya_core.CF_ADI'), ref('maya_core.CF_GIAT'), ref('maya_core.CF_GAT'), ref('maya_core.CF_AVGE')])]"/>
+      <field name="elective_options_ids" eval="[(6, 0, [ref('maya_core.subject_MIX_SLE_FR'), ref('maya_core.subject_MIX_SLE')])]"/>
     </record>
 
   </data>

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import api, models, fields
+from odoo.exceptions import ValidationError
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -18,6 +19,13 @@ class SubjectStudentRel(models.Model):
   subject_id = fields.Many2one('maya_core.subject', required = True)
   student_id = fields.Many2one('maya_core.student', required = True)
 
+  # asignatura elegida cuando subject_id es optativa (obligatoria en ese caso)
+  subject_optional = fields.Boolean(related = 'subject_id.optional', string = 'Optativa', store = False)
+  elected_subject_id = fields.Many2one('maya_core.subject', string = 'Asignatura elegida',
+    domain = "[('id', 'in', subject_elective_options_ids)]",
+    help = 'Asignatura elegida entre las opciones de la optativa.')
+  subject_elective_options_ids = fields.Many2many(related = 'subject_id.elective_options_ids', store = False)
+
   # ciclo en el que está matriculado
   study_id = fields.Many2one('maya_core.study', required = True)
 
@@ -32,6 +40,17 @@ class SubjectStudentRel(models.Model):
   subject_study = fields.Char(related='study_id.code', string='Estudios', store=False)
 
   _unique_subject_student_rel = models.Constraint('unique(student_id, subject_id, study_id, school_year_id)', 'Sólo puede haber una relación por estudiante, estudio, asignatura y curso escolar.')
+
+  @api.constrains('subject_id', 'elected_subject_id')
+  def _check_elected_subject(self):
+    for record in self:
+      if record.subject_id.optional:
+        if not record.elected_subject_id:
+          raise ValidationError(f'La matrícula en la optativa {record.subject_id.name} debe indicar la asignatura elegida.')
+        if record.elected_subject_id not in record.subject_id.elective_options_ids:
+          raise ValidationError(f'{record.elected_subject_id.name} no es una opción de la optativa {record.subject_id.name}.')
+      elif record.elected_subject_id:
+        raise ValidationError(f'Sólo se indica asignatura elegida en las optativas ({record.subject_id.name} no lo es).')
 
   @api.model
   def process_itaca_enrolments(self, filename):
@@ -139,6 +158,12 @@ class SubjectStudentRel(models.Model):
           else:
             errors[f"La asignatura '{code}' no pertenece al estudio {study.code}"].add(nia)
           protected_keys.update((student.id, s.id, study.id, school_year_id) for s in subjects)
+          continue
+
+        # TODO: pendiente decidir cómo indica Ítaca la asignatura elegida de una optativa
+        if study_subjects.optional:
+          errors[f"La asignatura '{code}' es optativa y el fichero no indica la asignatura elegida"].add(nia)
+          protected_keys.add((student.id, study_subjects.id, study.id, school_year_id))
           continue
 
         file_keys.add((student.id, study_subjects.id, study.id, school_year_id))
